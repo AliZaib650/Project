@@ -41,3 +41,12 @@ struct Organizer {
     string society;
     string password;
 };
+
+// ---------- global data ----------
+
+// the most items each list can hold
+const int MAX_EVENTS = 100;
+Event events[MAX_EVENTS];               // all events
+int eventCount = 0;                     // how many events are stored
+int nextEventId = 1;                    // the id the next new event will get
+
