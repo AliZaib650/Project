@@ -140,10 +140,23 @@ void showEvents(string searchText) {
         cout << "No upcoming events found.\n";
 }
 
+
+// ============================================================
+//  Main program
+// ============================================================
 int main()
 {
     cout <<"==============================================\n";
     cout<< "Welcome to Campus-Pulse console Window for you\nNever miss an event with Campus-Pulse" << endl;
     cout <<"==============================================\n";
+
+
+    do {
+        cout << "Enter today's date (YYYY-MM-DD): ";
+        getline(cin, todayDate);
+    } while (todayDate.length() != 10 || todayDate[4] != '-' || todayDate[7] != '-');
+
+    int menuChoice;
+    string searchText;
 
 }
