@@ -55,3 +55,13 @@ string todayDate;                       // typed by the user when the program st
 // ---------- function prototypes ----------
 void readNumber(int &number);
 
+
+
+// ============================================================
+//  Helper functions
+// ============================================================
+
+// Reads a whole number from the user.
+// If the user types letters, it asks again until a number is typed.
+// "number" is passed by reference, so the typed value goes into the caller's variable.
+
