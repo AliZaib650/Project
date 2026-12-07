@@ -36,3 +36,8 @@ struct SavedEvent {
     int eventId;                 // the id of the saved event
 };
 
+// One organizer account (one per society)
+struct Organizer {
+    string society;
+    string password;
+};
