@@ -74,3 +74,13 @@ void readNumber(int &number) {
     }
     cin.ignore(1000, '\n');             // remove the Enter key left in the input
 }
+
+
+
+int main()
+{
+    cout <<"==============================================\n";
+    cout<< "Welcome to Campus-Pulse console Window for you\nNever miss an event with Campus-Pulse" << endl;
+    cout <<"==============================================\n";
+
+}
