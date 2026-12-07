@@ -19,3 +19,20 @@
 #include <cctype>
 using namespace std;
 
+// ---------- structures ----------
+
+// One campus event
+struct Event {
+    int id;              // unique number of the event
+    string title;
+    string society;      // the society that organizes the event
+    string date;         // written like 2026-12-10
+    string venue;
+};
+
+// One "student saved this event" record
+struct SavedEvent {
+    string registrationNumber;   // the student who saved the event
+    int eventId;                 // the id of the saved event
+};
+
