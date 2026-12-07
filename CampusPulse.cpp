@@ -51,3 +51,7 @@ int eventCount = 0;                     // how many events are stored
 int nextEventId = 1;                    // the id the next new event will get
 
 string todayDate;                       // typed by the user when the program starts
+
+// ---------- function prototypes ----------
+void readNumber(int &number);
+
