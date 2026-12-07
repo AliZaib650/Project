@@ -55,7 +55,10 @@ string todayDate;                       // typed by the user when the program st
 // ---------- function prototypes ----------
 void readNumber(int &number);
 string toLowerCase(string text);
-
+void swapEvents(Event &first, Event &second);
+void sortEventsByDate();
+int findEventById(int eventId);
+void showEvents(string searchText);
 
 // ============================================================
 //  Helper functions
@@ -81,6 +84,60 @@ string toLowerCase(string text) {
     for (int i = 0; i < text.length(); i++)
         text[i] = tolower(text[i]);
     return text;
+}
+
+
+// ============================================================
+//  Events: sorting, searching and showing
+// ============================================================
+
+// Swaps two events. Both are passed by reference, so the real events in the array change.
+void swapEvents(Event &first, Event &second) {
+    Event temporary = first;
+    first = second;
+    second = temporary;
+}
+
+// Sorts the events by date (earliest first) using bubble sort.
+void sortEventsByDate() {
+    for (int i = 0; i < eventCount - 1; i++) {
+        for (int j = 0; j < eventCount - 1 - i; j++) {
+            // dates look like 2026-12-10, so comparing them as text works
+            if (events[j].date > events[j + 1].date) {
+                swapEvents(events[j], events[j + 1]);
+            }
+        }
+    }
+}
+
+// Looks for an event with this id.
+// Returns its position in the events array, or -1 if there is no such event.
+int findEventById(int eventId) {
+    for (int i = 0; i < eventCount; i++)
+        if (events[i].id == eventId) return i;
+    return -1;
+}
+
+// Shows the upcoming events. Past events are skipped.
+// If searchText is not empty, only events whose title or society is exactly
+// the same as the search text are shown (capital letters do not matter).
+void showEvents(string searchText) {
+    int eventsFound = 0;
+    for (int i = 0; i < eventCount; i++) {
+        // skip events that have already finished
+        if (events[i].date < todayDate)
+            continue;
+        // skip events that do not match the search
+        if (searchText != "" && toLowerCase(events[i].title) != toLowerCase(searchText)
+                             && toLowerCase(events[i].society) != toLowerCase(searchText))
+            continue;
+
+        cout << events[i].id << ". " << events[i].title << " (" << events[i].society << ")\n";
+        cout << "   Date: " << events[i].date << "   Venue: " << events[i].venue << "\n";
+        eventsFound++;
+    }
+    if (eventsFound == 0)
+        cout << "No upcoming events found.\n";
 }
 
 int main()
