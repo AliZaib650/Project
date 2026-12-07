@@ -54,7 +54,7 @@ string todayDate;                       // typed by the user when the program st
 
 // ---------- function prototypes ----------
 void readNumber(int &number);
-
+string toLowerCase(string text);
 
 
 // ============================================================
@@ -75,7 +75,13 @@ void readNumber(int &number) {
     cin.ignore(1000, '\n');             // remove the Enter key left in the input
 }
 
-
+// Returns the text with all letters changed to small letters,
+// so that capital letters are ignored when comparing text.
+string toLowerCase(string text) {
+    for (int i = 0; i < text.length(); i++)
+        text[i] = tolower(text[i]);
+    return text;
+}
 
 int main()
 {
