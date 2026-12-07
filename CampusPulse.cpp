@@ -64,4 +64,13 @@ void readNumber(int &number);
 // Reads a whole number from the user.
 // If the user types letters, it asks again until a number is typed.
 // "number" is passed by reference, so the typed value goes into the caller's variable.
-
+void readNumber(int &number) {
+    cin >> number;
+    while (cin.fail()) {
+        cin.clear();                    // clear the error state
+        cin.ignore(1000, '\n');         // throw away the wrong input
+        cout << "Please enter a number: ";
+        cin >> number;
+    }
+    cin.ignore(1000, '\n');             // remove the Enter key left in the input
+}
