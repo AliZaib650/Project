@@ -66,7 +66,9 @@ int organizerCount = 0;                 // how many organizers are stored
 
 string todayDate;                       // typed by the user when the program starts
 
-string todayDate;                       // typed by the user when the program starts
+// admin login details
+const string ADMIN_USERNAME = "admin";
+const string ADMIN_PASSWORD = "admin123";
 
 // ---------- function prototypes ----------
 void readNumber(int &number);
