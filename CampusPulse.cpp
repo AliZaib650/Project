@@ -230,6 +230,11 @@ void showEvents(string searchText) {
         cout << "No upcoming events found.\n";
 }
 
+// ============================================================
+//  Student features
+// ============================================================
+
+// Lets a student save an upcoming event using the event's id.
 
 // ============================================================
 //  Main program
