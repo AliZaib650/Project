@@ -271,6 +271,29 @@ void saveEvent() {
     cout << "Event saved!\n";
 }
 
+// Shows all events saved by one student, with their date and venue.
+void showMySavedEvents() {
+    string registrationNumber;
+
+    // the registration number cannot be empty
+    do {
+        cout << "Your registration number: ";
+        getline(cin, registrationNumber);
+    } while (registrationNumber == "");
+
+    int savedFound = 0;
+    for (int i = 0; i < savedCount; i++) {
+        int eventIndex = findEventById(savedEvents[i].eventId);
+        if (savedEvents[i].registrationNumber == registrationNumber && eventIndex != -1) {
+            cout << "- " << events[eventIndex].title << "\n";
+            cout << "  Date: " << events[eventIndex].date << "   Venue: " << events[eventIndex].venue << "\n";
+            savedFound++;
+        }
+    }
+    if (savedFound == 0)
+        cout << "No saved events.\n";
+}
+
 // ============================================================
 //  Main program
 // ============================================================
