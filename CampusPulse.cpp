@@ -1,6 +1,4 @@
 // ============================================================
-// Information about the file and the project
-// ============================================================
 //  CampusPulse - Campus Event Management System
 //  CS-110 Fundamentals of Computer Programming (console version)
 // ============================================================
@@ -47,6 +45,7 @@ enum MainMenu { VIEW_EVENTS = 1, SEARCH_EVENTS, SAVE_EVENT, MY_EVENTS, ORGANIZER
                 ADMIN_LOGIN, EXIT_PROGRAM };
 enum OrganizerMenu { ADD_EVENT = 1, REMOVE_EVENT, LOGOUT };
 enum AdminMenu { ADD_ORGANIZER = 1, DELETE_ORGANIZER, ADMIN_LOGOUT };
+
 // ---------- global data ----------
 
 // the most items each list can hold
@@ -91,6 +90,7 @@ bool adminLogin();
 void addOrganizer();
 void deleteOrganizer();
 void adminMenu();
+
 // ============================================================
 //  Helper functions
 // ============================================================
@@ -117,6 +117,12 @@ string toLowerCase(string text) {
     return text;
 }
 
+// ============================================================
+//  File handling
+// ============================================================
+
+// Reads events, saved events and organizers from their files into the arrays.
+// If a file does not exist yet, that list simply stays empty.
 
 // ============================================================
 //  Events: sorting, searching and showing
