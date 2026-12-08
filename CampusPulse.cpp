@@ -123,7 +123,25 @@ string toLowerCase(string text) {
 
 // Reads events, saved events and organizers from their files into the arrays.
 // If a file does not exist yet, that list simply stays empty.
+void loadFromFiles() {
+    // events.txt has 5 lines per event: id, title, society, date, venue
+    ifstream eventsFile("events.txt");
+    while (eventCount < MAX_EVENTS && eventsFile >> events[eventCount].id) {
+        eventsFile.ignore(1000, '\n');              // skip the end of the id line
+        getline(eventsFile, events[eventCount].title);
+        getline(eventsFile, events[eventCount].society);
+        getline(eventsFile, events[eventCount].date);
+        getline(eventsFile, events[eventCount].venue);
 
+        // make sure new events never reuse an old id
+        if (events[eventCount].id >= nextEventId)
+            nextEventId = events[eventCount].id + 1;
+        eventCount++;
+    }
+    eventsFile.close();
+
+    
+}
 // ============================================================
 //  Events: sorting, searching and showing
 // ============================================================
