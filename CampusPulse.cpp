@@ -59,11 +59,24 @@ string todayDate;                       // typed by the user when the program st
 // ---------- function prototypes ----------
 void readNumber(int &number);
 string toLowerCase(string text);
+void loadFromFiles();
+void saveToFiles();
 void swapEvents(Event &first, Event &second);
 void sortEventsByDate();
 int findEventById(int eventId);
 void showEvents(string searchText);
-
+void saveEvent();
+void showMySavedEvents();
+void showOrganizerList();
+int organizerLogin();
+void readEventDetails(Event &newEvent, string societyName);
+void addEvent(int organizerIndex);
+void removeEvent(int organizerIndex);
+void organizerMenu(int organizerIndex);
+bool adminLogin();
+void addOrganizer();
+void deleteOrganizer();
+void adminMenu();
 // ============================================================
 //  Helper functions
 // ============================================================
