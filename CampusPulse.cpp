@@ -176,4 +176,44 @@ int main()
     int menuChoice;
     string searchText;
 
+    // show the main menu again and again until the user chooses Exit
+    do {
+        cout << "\n=== CampusPulse ===\n";
+        cout << "1. View events\n2. Search events\n3. Save an event\n";
+        cout << "4. My saved events\n5. Organizer login\n6. Admin login\n7. Exit\n";
+        cout << "Choice: ";
+        readNumber(menuChoice);
+
+        switch (menuChoice) {
+            case VIEW_EVENTS:
+                showEvents("");             // an empty search shows every upcoming event
+                break;
+            case SEARCH_EVENTS:
+                cout << "Search (full title or society name): ";
+                getline(cin, searchText);
+                showEvents(searchText);
+                break;
+            case SAVE_EVENT:
+                saveEvent();
+                break;
+            case MY_EVENTS:
+                showMySavedEvents();
+                break;
+            case ORGANIZER_LOGIN: {
+                int organizerIndex = organizerLogin();
+                if (organizerIndex != -1) organizerMenu(organizerIndex);
+                break;
+            }
+            case ADMIN_LOGIN:
+                if (adminLogin()) adminMenu();
+                break;
+            case EXIT_PROGRAM:
+                cout << "Goodbye!\n";
+                break;
+            default:
+                cout << "Invalid choice.\n";
+        }
+    } while (menuChoice != EXIT_PROGRAM);
+
+    return 0;
 }
