@@ -235,6 +235,41 @@ void showEvents(string searchText) {
 // ============================================================
 
 // Lets a student save an upcoming event using the event's id.
+void saveEvent() {
+    string registrationNumber;
+    int eventId;
+
+    // the registration number cannot be empty
+    do {
+        cout << "Your registration number: ";
+        getline(cin, registrationNumber);
+    } while (registrationNumber == "");
+
+    cout << "ID of the event to save: ";
+    readNumber(eventId);
+
+    // the event must exist, must not be finished, and there must be space in the list
+    int eventIndex = findEventById(eventId);
+    if (eventIndex == -1 || events[eventIndex].date < todayDate || savedCount == MAX_SAVES) {
+        cout << "Cannot save that event.\n";
+        return;
+    }
+
+    // the student cannot save the same event twice
+    for (int i = 0; i < savedCount; i++) {
+        if (savedEvents[i].registrationNumber == registrationNumber && savedEvents[i].eventId == eventId) {
+            cout << "You already saved this event.\n";
+            return;
+        }
+    }
+
+    // add the new record at the end of the list
+    savedEvents[savedCount].registrationNumber = registrationNumber;
+    savedEvents[savedCount].eventId = eventId;
+    savedCount++;
+    saveToFiles();
+    cout << "Event saved!\n";
+}
 
 // ============================================================
 //  Main program
