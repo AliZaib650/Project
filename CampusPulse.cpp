@@ -157,6 +157,26 @@ void loadFromFiles() {
     }
     organizersFile.close();
 }
+
+// Writes all three lists back to their files, in the same format they are read.
+void saveToFiles() {
+    ofstream eventsFile("events.txt");
+    for (int i = 0; i < eventCount; i++)
+        eventsFile << events[i].id << endl << events[i].title << endl << events[i].society << endl
+                   << events[i].date << endl << events[i].venue << endl;
+    eventsFile.close();
+
+    ofstream savedFile("saved.txt");
+    for (int i = 0; i < savedCount; i++)
+        savedFile << savedEvents[i].registrationNumber << endl << savedEvents[i].eventId << endl;
+    savedFile.close();
+
+    ofstream organizersFile("organizers.txt");
+    for (int i = 0; i < organizerCount; i++)
+        organizersFile << organizers[i].society << endl << organizers[i].password << endl;
+    organizersFile.close();
+}
+
 // ============================================================
 //  Events: sorting, searching and showing
 // ============================================================
