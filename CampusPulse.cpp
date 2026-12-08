@@ -51,9 +51,20 @@ enum AdminMenu { ADD_ORGANIZER = 1, DELETE_ORGANIZER, ADMIN_LOGOUT };
 
 // the most items each list can hold
 const int MAX_EVENTS = 100;
+const int MAX_SAVES = 100;
+const int MAX_ORGANIZERS = 100;
+
 Event events[MAX_EVENTS];               // all events
 int eventCount = 0;                     // how many events are stored
 int nextEventId = 1;                    // the id the next new event will get
+
+SavedEvent savedEvents[MAX_SAVES];      // all saved events
+int savedCount = 0;                     // how many saved records are stored
+
+Organizer organizers[MAX_ORGANIZERS];   // all organizer accounts
+int organizerCount = 0;                 // how many organizers are stored
+
+string todayDate;                       // typed by the user when the program starts
 
 string todayDate;                       // typed by the user when the program starts
 
