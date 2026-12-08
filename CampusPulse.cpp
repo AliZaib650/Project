@@ -140,7 +140,22 @@ void loadFromFiles() {
     }
     eventsFile.close();
 
-    
+    // saved.txt has 2 lines per record: registration number, event id
+    ifstream savedFile("saved.txt");
+    while (savedCount < MAX_SAVES && getline(savedFile, savedEvents[savedCount].registrationNumber)) {
+        savedFile >> savedEvents[savedCount].eventId;
+        savedFile.ignore(1000, '\n');
+        savedCount++;
+    }
+    savedFile.close();
+
+    // organizers.txt has 2 lines per organizer: society, password
+    ifstream organizersFile("organizers.txt");
+    while (organizerCount < MAX_ORGANIZERS && getline(organizersFile, organizers[organizerCount].society)) {
+        getline(organizersFile, organizers[organizerCount].password);
+        organizerCount++;
+    }
+    organizersFile.close();
 }
 // ============================================================
 //  Events: sorting, searching and showing
