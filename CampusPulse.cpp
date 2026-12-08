@@ -45,7 +45,8 @@ struct Organizer {
 // ---------- menu options (so the switch is easier to read) ----------
 enum MainMenu { VIEW_EVENTS = 1, SEARCH_EVENTS, SAVE_EVENT, MY_EVENTS, ORGANIZER_LOGIN,
                 ADMIN_LOGIN, EXIT_PROGRAM };
-
+enum OrganizerMenu { ADD_EVENT = 1, REMOVE_EVENT, LOGOUT };
+enum AdminMenu { ADD_ORGANIZER = 1, DELETE_ORGANIZER, ADMIN_LOGOUT };
 // ---------- global data ----------
 
 // the most items each list can hold
