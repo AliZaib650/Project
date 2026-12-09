@@ -295,6 +295,16 @@ void showMySavedEvents() {
 }
 
 // ============================================================
+//  Organizer features
+// ============================================================
+
+// Prints the numbered list of organizer societies.
+void showOrganizerList() {
+    for (int i = 0; i < organizerCount; i++)
+        cout << i + 1 << ". " << organizers[i].society << "\n";
+}
+
+// ============================================================
 //  Main program
 // ============================================================
 int main()
