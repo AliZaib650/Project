@@ -314,7 +314,23 @@ int organizerLogin() {
         cout << "There are no organizers yet. Ask the admin to add one.\n";
         return -1;
     }
-    
+
+    showOrganizerList();
+    cout << "Choose your society: ";
+    readNumber(organizerNumber);
+    if (organizerNumber < 1 || organizerNumber > organizerCount)
+        return -1;
+
+    for (int attempt = 1; attempt <= 3; attempt++) {
+        cout << "Password: ";
+        getline(cin, enteredPassword);
+        if (enteredPassword == organizers[organizerNumber - 1].password)
+            return organizerNumber - 1;
+        cout << "Wrong password.\n";
+    }
+    return -1;
+}
+
 // ============================================================
 //  Main program
 // ============================================================
