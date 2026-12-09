@@ -304,6 +304,17 @@ void showOrganizerList() {
         cout << i + 1 << ". " << organizers[i].society << "\n";
 }
 
+// Logs an organizer in. The organizer gets 3 attempts to type the password.
+// Returns the organizer's position in the organizers array, or -1 if login fails.
+int organizerLogin() {
+    int organizerNumber;
+    string enteredPassword;
+
+    if (organizerCount == 0) {
+        cout << "There are no organizers yet. Ask the admin to add one.\n";
+        return -1;
+    }
+    
 // ============================================================
 //  Main program
 // ============================================================
