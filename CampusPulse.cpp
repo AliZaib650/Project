@@ -408,6 +408,20 @@ void removeEvent(int organizerIndex) {
     cout << "Event removed.\n";
 }
 
+// The menu shown after an organizer logs in.
+void organizerMenu(int organizerIndex) {
+    int organizerChoice;
+    do {
+        cout << "\n--- " << organizers[organizerIndex].society << " ---\n";
+        cout << "1. Add event\n2. Remove event\n3. Logout\n";
+        cout << "Choice: ";
+        readNumber(organizerChoice);
+
+        if (organizerChoice == ADD_EVENT) addEvent(organizerIndex);
+        else if (organizerChoice == REMOVE_EVENT) removeEvent(organizerIndex);
+    } while (organizerChoice != LOGOUT);
+}
+
 // ============================================================
 //  Main program
 // ============================================================
