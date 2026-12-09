@@ -355,6 +355,59 @@ void readEventDetails(Event &newEvent, string societyName) {
     } while (newEvent.venue == "");
 }
 
+// Adds a new event for the logged-in organizer's society.
+void addEvent(int organizerIndex) {
+    if (eventCount == MAX_EVENTS) {
+        cout << "The event list is full.\n";
+        return;
+    }
+
+    // give the new event the next free id, then fill in the rest of its details
+    events[eventCount].id = nextEventId;
+    readEventDetails(events[eventCount], organizers[organizerIndex].society);
+    eventCount++;
+    nextEventId++;
+
+    sortEventsByDate();     // keep the list in date order
+    saveToFiles();
+    cout << "Event added.\n";
+}
+
+// Removes one of the logged-in organizer's events, and every saved record of it.
+void removeEvent(int organizerIndex) {
+    int eventId;
+
+    // show this society's events so the organizer can see the ids
+    showEvents(organizers[organizerIndex].society);
+    cout << "ID of the event to remove: ";
+    readNumber(eventId);
+
+    // the event must exist and belong to this organizer's society
+    int eventIndex = findEventById(eventId);
+    if (eventIndex == -1 || events[eventIndex].society != organizers[organizerIndex].society) {
+        cout << "You can only remove your own society's events.\n";
+        return;
+    }
+
+    // move every event after it one place to the left
+    for (int i = eventIndex; i < eventCount - 1; i++)
+        events[i] = events[i + 1];
+    eventCount--;
+
+    // keep only the saved records of other events
+    int keepCount = 0;
+    for (int i = 0; i < savedCount; i++) {
+        if (savedEvents[i].eventId != eventId) {
+            savedEvents[keepCount] = savedEvents[i];
+            keepCount++;
+        }
+    }
+    savedCount = keepCount;
+
+    saveToFiles();
+    cout << "Event removed.\n";
+}
+
 // ============================================================
 //  Main program
 // ============================================================
