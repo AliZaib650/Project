@@ -331,6 +331,30 @@ int organizerLogin() {
     return -1;
 }
 
+// Asks for the details of a new event and keeps asking until each one is valid.
+// "newEvent" is passed by reference, so the typed values go into the real event.
+void readEventDetails(Event &newEvent, string societyName) {
+    // the title cannot be empty
+    do {
+        cout << "Title: ";
+        getline(cin, newEvent.title);
+    } while (newEvent.title == "");
+    newEvent.society = societyName;
+
+    // the date must look like YYYY-MM-DD and cannot be before today
+    do {
+        cout << "Date (YYYY-MM-DD): ";
+        getline(cin, newEvent.date);
+    } while (newEvent.date.length() != 10 || newEvent.date[4] != '-' || newEvent.date[7] != '-'
+             || newEvent.date < todayDate);
+
+    // the venue cannot be empty
+    do {
+        cout << "Venue: ";
+        getline(cin, newEvent.venue);
+    } while (newEvent.venue == "");
+}
+
 // ============================================================
 //  Main program
 // ============================================================
