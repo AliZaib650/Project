@@ -1,17 +1,17 @@
-// ============================================================
-//  CampusPulse - Campus Event Management System
-//  CS-110 Fundamentals of Computer Programming (console version)
-// ============================================================
-//
-//  Students can view, search, save and register for campus events.
-//  Society organizers can log in to add or remove their own events.
-//  The admin can log in to add or delete organizer accounts.
-//
-//  Data is kept in three text files in the same folder as the program:
-//     events.txt      - the list of events
-//     saved.txt       - which student saved which event
-//     registrations.txt - which student registered for which event
-//     organizers.txt  - society names and organizer passwords
+/*   ============================================================
+     CampusPulse - Campus Event Management System
+     CS-110 Fundamentals of Computer Programming (console version)
+     ============================================================
+
+     Students can view, search, save and register for campus events.
+     Society organizers can log in to add or remove their own events.
+     The admin can log in to add or delete organizer accounts.
+
+     Data is kept in three text files in the same folder as the program:
+     events.txt      - the list of events
+     saved.txt       - which student saved which event
+     registrations.txt - which student registered for which event
+     organizers.txt  - society names and organizer passwords*/
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -36,8 +36,8 @@ struct SavedEvent {
     int eventId;                 // the id of the saved event
 };
 
-// One "student registered for this event" record
-// (saving is just a bookmark, registering means the student will attend)
+/* One "student registered for this event" record
+(saving is just a bookmark, registering means the student will attend)*/
 struct Registration {
     string registrationNumber;   // the student who registered
     int eventId;                 // the id of the event they registered for
@@ -108,13 +108,13 @@ void addOrganizer();
 void deleteOrganizer();
 void adminMenu();
 
-// ============================================================
-//  Helper functions
-// ============================================================
+/* ============================================================
+   Helper functions
+   ============================================================
 
-// Reads a whole number from the user.
-// If the user types letters, it asks again until a number is typed.
-// "number" is passed by reference, so the typed value goes into the caller's variable.
+  Reads a whole number from the user.
+  If the user types letters, it asks again until a number is typed.
+  "number" is passed by reference, so the typed value goes into the caller's variable.*/
 void readNumber(int &number) {
     cin >> number;
     while (cin.fail()) {
@@ -126,8 +126,8 @@ void readNumber(int &number) {
     cin.ignore(1000, '\n');             // remove the Enter key left in the input
 }
 
-// Returns the text with all letters changed to small letters,
-// so that capital letters are ignored when comparing text.
+/* Returns the text with all letters changed to small letters,
+   so that capital letters are ignored when comparing text.*/
 string toLowerCase(string text) {
     for (int i = 0; i < text.length(); i++)
         text[i] = tolower(text[i]);
