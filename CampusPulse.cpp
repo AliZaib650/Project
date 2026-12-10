@@ -49,7 +49,6 @@ struct Organizer {
     string password;
 };
 
-
 // ---------- menu options (so the switch is easier to read) ----------
 enum MainMenu { VIEW_EVENTS = 1, SEARCH_EVENTS, SAVE_EVENT, MY_EVENTS, REGISTER_EVENT,
                 MY_REGISTRATIONS, ORGANIZER_LOGIN, ADMIN_LOGIN, EXIT_PROGRAM };
@@ -83,7 +82,6 @@ string todayDate;                       // typed by the user when the program st
 const string ADMIN_USERNAME = "admin";
 const string ADMIN_PASSWORD = "admin123";
 
-
 // ---------- function prototypes ----------
 void readNumber(int &number);
 string toLowerCase(string text);
@@ -109,6 +107,9 @@ void addOrganizer();
 void deleteOrganizer();
 void adminMenu();
 
+// ============================================================
+//  Helper functions
+// ============================================================
 
 // Reads a whole number from the user.
 // If the user types letters, it asks again until a number is typed.
