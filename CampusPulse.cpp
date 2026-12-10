@@ -423,6 +423,103 @@ void organizerMenu(int organizerIndex) {
 }
 
 // ============================================================
+//  Admin features
+// ============================================================
+
+// Checks the admin username and password. The admin gets 3 attempts.
+// Returns true if the login is correct.
+bool adminLogin() {
+    string enteredUsername, enteredPassword;
+    for (int attempt = 1; attempt <= 3; attempt++) {
+        cout << "Admin username: ";
+        getline(cin, enteredUsername);
+        cout << "Password: ";
+        getline(cin, enteredPassword);
+        if (enteredUsername == ADMIN_USERNAME && enteredPassword == ADMIN_PASSWORD)
+            return true;
+        cout << "Wrong username or password.\n";
+    }
+    return false;
+}
+
+// Adds a new organizer account for a society.
+void addOrganizer() {
+    string societyName, organizerPassword;
+
+    if (organizerCount == MAX_ORGANIZERS) {
+        cout << "The organizer list is full.\n";
+        return;
+    }
+
+    // the society name cannot be empty
+    do {
+        cout << "Society name: ";
+        getline(cin, societyName);
+    } while (societyName == "");
+
+    // each society can have only one organizer account
+    for (int i = 0; i < organizerCount; i++) {
+        if (toLowerCase(organizers[i].society) == toLowerCase(societyName)) {
+            cout << "That society already has an organizer.\n";
+            return;
+        }
+    }
+
+    // the password cannot be empty
+    do {
+        cout << "Password for the organizer: ";
+        getline(cin, organizerPassword);
+    } while (organizerPassword == "");
+
+    organizers[organizerCount].society = societyName;
+    organizers[organizerCount].password = organizerPassword;
+    organizerCount++;
+    saveToFiles();
+    cout << "Organizer added.\n";
+}
+
+// Deletes an organizer account chosen from the numbered list.
+// The society's events are not deleted.
+void deleteOrganizer() {
+    int organizerNumber;
+
+    if (organizerCount == 0) {
+        cout << "There are no organizers.\n";
+        return;
+    }
+
+    showOrganizerList();
+    cout << "Number of the organizer to delete: ";
+    readNumber(organizerNumber);
+    if (organizerNumber < 1 || organizerNumber > organizerCount) {
+        cout << "Invalid number.\n";
+        return;
+    }
+
+    // move every organizer after it one place to the left
+    for (int i = organizerNumber - 1; i < organizerCount - 1; i++)
+        organizers[i] = organizers[i + 1];
+    organizerCount--;
+
+    saveToFiles();
+    cout << "Organizer deleted.\n";
+}
+
+// The menu shown after the admin logs in.
+void adminMenu() {
+    int adminChoice;
+    do {
+        cout << "\n--- ADMIN ---\n";
+        cout << "1. Add organizer\n2. Delete organizer\n3. Logout\n";
+        cout << "Choice: ";
+        readNumber(adminChoice);
+
+        if (adminChoice == ADD_ORGANIZER) addOrganizer();
+        else if (adminChoice == DELETE_ORGANIZER) deleteOrganizer();
+    } while (adminChoice != ADMIN_LOGOUT);
+}
+
+// ============================================================
 //  Main program
 // ============================================================
 int main()
