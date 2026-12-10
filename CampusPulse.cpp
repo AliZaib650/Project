@@ -14,6 +14,7 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <ctime>
 #include <cctype>
 using namespace std;
 
@@ -528,11 +529,13 @@ int main()
     cout<< "Welcome to Campus-Pulse console Window for you\nNever miss an event with Campus-Pulse" << endl;
     cout <<"==============================================\n";
 
+time_t now = time(0);
+tm *ltm = localtime(&now);
 
-    do {
-        cout << "Enter today's date (YYYY-MM-DD): ";
-        getline(cin, todayDate);
-    } while (todayDate.length() != 10 || todayDate[4] != '-' || todayDate[7] != '-');
+char date[11];
+strftime(date, sizeof(date), "%Y-%m-%d", ltm);
+
+todayDate = date;
 
     int menuChoice;
     string searchText;
