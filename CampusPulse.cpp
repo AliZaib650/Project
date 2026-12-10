@@ -669,6 +669,8 @@ strftime(date, sizeof(date), "%Y-%m-%d", ltm);
 
 todayDate = date;
 
+    loadFromFiles();    // load the saved data from the text files before the menu starts
+
     int menuChoice;
     string searchText;
 
@@ -676,7 +678,8 @@ todayDate = date;
     do {
         cout << "\n=== CampusPulse ===\n";
         cout << "1. View events\n2. Search events\n3. Save an event\n";
-        cout << "4. My saved events\n5. Organizer login\n6. Admin login\n7. Exit\n";
+        cout << "4. My saved events\n5. Register for an event\n6. My registrations\n";
+        cout << "7. Organizer login\n8. Admin login\n9. Exit\n";
         cout << "Choice: ";
         readNumber(menuChoice);
 
@@ -694,6 +697,12 @@ todayDate = date;
                 break;
             case MY_EVENTS:
                 showMySavedEvents();
+                break;
+            case REGISTER_EVENT:
+                registerForEvent();
+                break;
+            case MY_REGISTRATIONS:
+                showMyRegistrations();
                 break;
             case ORGANIZER_LOGIN: {
                 int organizerIndex = organizerLogin();
