@@ -110,10 +110,6 @@ void deleteOrganizer();
 void adminMenu();
 
 
-// ============================================================
-//  Helper functions
-// ============================================================
-
 // Reads a whole number from the user.
 // If the user types letters, it asks again until a number is typed.
 // "number" is passed by reference, so the typed value goes into the caller's variable.
@@ -140,7 +136,7 @@ string toLowerCase(string text) {
 //  File handling
 // ============================================================
 
-// Reads events, saved events and organizers from their files into the arrays.
+// Reads events, saved events, registrations and organizers from their files into the arrays.
 // If a file does not exist yet, that list simply stays empty.
 void loadFromFiles() {
     // events.txt has 5 lines per event: id, title, society, date, venue
@@ -168,6 +164,16 @@ void loadFromFiles() {
     }
     savedFile.close();
 
+    // registrations.txt has 2 lines per record: registration number, event id
+    ifstream registrationsFile("registrations.txt");
+    while (registrationCount < MAX_REGISTRATIONS
+           && getline(registrationsFile, registrations[registrationCount].registrationNumber)) {
+        registrationsFile >> registrations[registrationCount].eventId;
+        registrationsFile.ignore(1000, '\n');
+        registrationCount++;
+    }
+    registrationsFile.close();
+
     // organizers.txt has 2 lines per organizer: society, password
     ifstream organizersFile("organizers.txt");
     while (organizerCount < MAX_ORGANIZERS && getline(organizersFile, organizers[organizerCount].society)) {
@@ -177,7 +183,7 @@ void loadFromFiles() {
     organizersFile.close();
 }
 
-// Writes all three lists back to their files, in the same format they are read.
+// Writes all four lists back to their files, in the same format they are read.
 void saveToFiles() {
     ofstream eventsFile("events.txt");
     for (int i = 0; i < eventCount; i++)
@@ -189,6 +195,11 @@ void saveToFiles() {
     for (int i = 0; i < savedCount; i++)
         savedFile << savedEvents[i].registrationNumber << endl << savedEvents[i].eventId << endl;
     savedFile.close();
+
+    ofstream registrationsFile("registrations.txt");
+    for (int i = 0; i < registrationCount; i++)
+        registrationsFile << registrations[i].registrationNumber << endl << registrations[i].eventId << endl;
+    registrationsFile.close();
 
     ofstream organizersFile("organizers.txt");
     for (int i = 0; i < organizerCount; i++)
