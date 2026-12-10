@@ -324,6 +324,67 @@ void showMySavedEvents() {
         cout << "No saved events.\n";
 }
 
+// Lets a student register for an upcoming event using the event's id.
+// This works like saveEvent(), but the record goes into the registrations list.
+void registerForEvent() {
+    string registrationNumber;
+    int eventId;
+
+    // the registration number cannot be empty
+    do {
+        cout << "Your registration number: ";
+        getline(cin, registrationNumber);
+    } while (registrationNumber == "");
+
+    cout << "ID of the event to register for: ";
+    readNumber(eventId);
+
+    // the event must exist, must not be finished, and there must be space in the list
+    int eventIndex = findEventById(eventId);
+    if (eventIndex == -1 || events[eventIndex].date < todayDate || registrationCount == MAX_REGISTRATIONS) {
+        cout << "Cannot register for that event.\n";
+        return;
+    }
+
+    // the student cannot register for the same event twice
+    for (int i = 0; i < registrationCount; i++) {
+        if (registrations[i].registrationNumber == registrationNumber && registrations[i].eventId == eventId) {
+            cout << "You are already registered for this event.\n";
+            return;
+        }
+    }
+
+    // add the new record at the end of the list
+    registrations[registrationCount].registrationNumber = registrationNumber;
+    registrations[registrationCount].eventId = eventId;
+    registrationCount++;
+    saveToFiles();
+    cout << "Registered for \"" << events[eventIndex].title << "\"!\n";
+}
+
+// Shows all events one student has registered for, with their date and venue.
+void showMyRegistrations() {
+    string registrationNumber;
+
+    // the registration number cannot be empty
+    do {
+        cout << "Your registration number: ";
+        getline(cin, registrationNumber);
+    } while (registrationNumber == "");
+
+    int registeredFound = 0;
+    for (int i = 0; i < registrationCount; i++) {
+        int eventIndex = findEventById(registrations[i].eventId);
+        if (registrations[i].registrationNumber == registrationNumber && eventIndex != -1) {
+            cout << "- " << events[eventIndex].title << " (" << events[eventIndex].society << ")\n";
+            cout << "  Date: " << events[eventIndex].date << "   Venue: " << events[eventIndex].venue << "\n";
+            registeredFound++;
+        }
+    }
+    if (registeredFound == 0)
+        cout << "You have not registered for any events.\n";
+}
+
 // ============================================================
 //  Organizer features
 // ============================================================
