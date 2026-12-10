@@ -3,13 +3,14 @@
 //  CS-110 Fundamentals of Computer Programming (console version)
 // ============================================================
 //
-//  Students can view, search and save campus events.
+//  Students can view, search, save and register for campus events.
 //  Society organizers can log in to add or remove their own events.
 //  The admin can log in to add or delete organizer accounts.
 //
 //  Data is kept in three text files in the same folder as the program:
 //     events.txt      - the list of events
 //     saved.txt       - which student saved which event
+//     registrations.txt - which student registered for which event
 //     organizers.txt  - society names and organizer passwords
 #include <iostream>
 #include <fstream>
@@ -33,6 +34,13 @@ struct Event {
 struct SavedEvent {
     string registrationNumber;   // the student who saved the event
     int eventId;                 // the id of the saved event
+};
+
+// One "student registered for this event" record
+// (saving is just a bookmark, registering means the student will attend)
+struct Registration {
+    string registrationNumber;   // the student who registered
+    int eventId;                 // the id of the event they registered for
 };
 
 // One organizer account (one per society)
