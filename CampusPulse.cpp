@@ -49,10 +49,11 @@ struct Organizer {
     string password;
 };
 
+
 // ---------- menu options (so the switch is easier to read) ----------
-enum MainMenu { VIEW_EVENTS = 1, SEARCH_EVENTS, SAVE_EVENT, MY_EVENTS, ORGANIZER_LOGIN,
-                ADMIN_LOGIN, EXIT_PROGRAM };
-enum OrganizerMenu { ADD_EVENT = 1, REMOVE_EVENT, LOGOUT };
+enum MainMenu { VIEW_EVENTS = 1, SEARCH_EVENTS, SAVE_EVENT, MY_EVENTS, REGISTER_EVENT,
+                MY_REGISTRATIONS, ORGANIZER_LOGIN, ADMIN_LOGIN, EXIT_PROGRAM };
+enum OrganizerMenu { ADD_EVENT = 1, REMOVE_EVENT, VIEW_REGISTRATIONS, LOGOUT };
 enum AdminMenu { ADD_ORGANIZER = 1, DELETE_ORGANIZER, ADMIN_LOGOUT };
 
 // ---------- global data ----------
@@ -60,6 +61,7 @@ enum AdminMenu { ADD_ORGANIZER = 1, DELETE_ORGANIZER, ADMIN_LOGOUT };
 // the most items each list can hold
 const int MAX_EVENTS = 100;
 const int MAX_SAVES = 100;
+const int MAX_REGISTRATIONS = 100;
 const int MAX_ORGANIZERS = 100;
 
 Event events[MAX_EVENTS];               // all events
@@ -69,6 +71,9 @@ int nextEventId = 1;                    // the id the next new event will get
 SavedEvent savedEvents[MAX_SAVES];      // all saved events
 int savedCount = 0;                     // how many saved records are stored
 
+Registration registrations[MAX_REGISTRATIONS];   // all event registrations
+int registrationCount = 0;                       // how many registrations are stored
+
 Organizer organizers[MAX_ORGANIZERS];   // all organizer accounts
 int organizerCount = 0;                 // how many organizers are stored
 
@@ -77,6 +82,7 @@ string todayDate;                       // typed by the user when the program st
 // admin login details
 const string ADMIN_USERNAME = "admin";
 const string ADMIN_PASSWORD = "admin123";
+
 
 // ---------- function prototypes ----------
 void readNumber(int &number);
