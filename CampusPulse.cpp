@@ -52,8 +52,8 @@ struct Organizer {
 // ---------- menu options (so the switch is easier to read) ----------
 enum MainMenu { VIEW_EVENTS = 1, SEARCH_EVENTS, SAVE_EVENT, MY_EVENTS, REGISTER_EVENT,
                 MY_REGISTRATIONS, ORGANIZER_LOGIN, ADMIN_LOGIN, EXIT_PROGRAM };
-enum OrganizerMenu { ADD_EVENT = 1, REMOVE_EVENT, VIEW_REGISTRATIONS, LOGOUT };
-enum AdminMenu { ADD_ORGANIZER = 1, DELETE_ORGANIZER, ADMIN_LOGOUT };
+enum OrganizerMenu { ADD_EVENT = 1, REMOVE_EVENT, VIEW_REGISTRATIONS, CHANGE_PASSWORD, LOGOUT };
+enum AdminMenu { ADD_ORGANIZER = 1, DELETE_ORGANIZER, VIEW_ORGANIZERS, ADMIN_LOGOUT };
 
 // ---------- global data ----------
 
@@ -101,6 +101,7 @@ void readEventDetails(Event &newEvent, string societyName);
 void addEvent(int organizerIndex);
 void removeEvent(int organizerIndex);
 void showEventRegistrations(int organizerIndex);
+void changePassword(int organizerIndex);
 void organizerMenu(int organizerIndex);
 bool adminLogin();
 void addOrganizer();
@@ -554,18 +555,34 @@ void showEventRegistrations(int organizerIndex) {
         cout << "Total registered: " << registeredFound << "\n";
 }
 
+// Lets the logged-in organizer change their own password.
+void changePassword(int organizerIndex) {
+    string newPassword;
+
+    // the password cannot be empty
+    do {
+        cout << "New password: ";
+        getline(cin, newPassword);
+    } while (newPassword == "");
+
+    organizers[organizerIndex].password = newPassword;
+    saveToFiles();
+    cout << "Password changed.\n";
+}
+
 // The menu shown after an organizer logs in.
 void organizerMenu(int organizerIndex) {
     int organizerChoice;
     do {
         cout << "\n--- " << organizers[organizerIndex].society << " ---\n";
-        cout << "1. Add event\n2. Remove event\n3. View registrations\n4. Logout\n";
+        cout << "1. Add event\n2. Remove event\n3. View registrations\n4. Change password\n5. Logout\n";
         cout << "Choice: ";
         readNumber(organizerChoice);
 
         if (organizerChoice == ADD_EVENT) addEvent(organizerIndex);
         else if (organizerChoice == REMOVE_EVENT) removeEvent(organizerIndex);
         else if (organizerChoice == VIEW_REGISTRATIONS) showEventRegistrations(organizerIndex);
+        else if (organizerChoice == CHANGE_PASSWORD) changePassword(organizerIndex);
     } while (organizerChoice != LOGOUT);
 }
 
@@ -657,12 +674,13 @@ void adminMenu() {
     int adminChoice;
     do {
         cout << "\n--- ADMIN ---\n";
-        cout << "1. Add organizer\n2. Delete organizer\n3. Logout\n";
+        cout << "1. Add organizer\n2. Delete organizer\n3. View organizers\n4. Logout\n";
         cout << "Choice: ";
         readNumber(adminChoice);
 
         if (adminChoice == ADD_ORGANIZER) addOrganizer();
         else if (adminChoice == DELETE_ORGANIZER) deleteOrganizer();
+        else if (adminChoice == VIEW_ORGANIZERS) showOrganizerList();
     } while (adminChoice != ADMIN_LOGOUT);
 }
 
