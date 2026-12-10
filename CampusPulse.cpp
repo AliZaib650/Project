@@ -95,16 +95,20 @@ int findEventById(int eventId);
 void showEvents(string searchText);
 void saveEvent();
 void showMySavedEvents();
+void registerForEvent();
+void showMyRegistrations();
 void showOrganizerList();
 int organizerLogin();
 void readEventDetails(Event &newEvent, string societyName);
 void addEvent(int organizerIndex);
 void removeEvent(int organizerIndex);
+void showEventRegistrations(int organizerIndex);
 void organizerMenu(int organizerIndex);
 bool adminLogin();
 void addOrganizer();
 void deleteOrganizer();
 void adminMenu();
+
 
 // ============================================================
 //  Helper functions
