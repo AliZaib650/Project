@@ -464,7 +464,7 @@ void addEvent(int organizerIndex) {
     cout << "Event added.\n";
 }
 
-// Removes one of the logged-in organizer's events, and every saved record of it.
+// Removes one of the logged-in organizer's events, and every saved and registration record of it.
 void removeEvent(int organizerIndex) {
     int eventId;
 
@@ -495,8 +495,49 @@ void removeEvent(int organizerIndex) {
     }
     savedCount = keepCount;
 
+    // do the same for registrations, so no one stays registered for a deleted event
+    int keepRegistrations = 0;
+    for (int i = 0; i < registrationCount; i++) {
+        if (registrations[i].eventId != eventId) {
+            registrations[keepRegistrations] = registrations[i];
+            keepRegistrations++;
+        }
+    }
+    registrationCount = keepRegistrations;
+
     saveToFiles();
     cout << "Event removed.\n";
+}
+
+// Shows who has registered for one of the logged-in organizer's events,
+// together with the total number of registrations.
+void showEventRegistrations(int organizerIndex) {
+    int eventId;
+
+    // show this society's events so the organizer can see the ids
+    showEvents(organizers[organizerIndex].society);
+    cout << "ID of the event to view registrations for: ";
+    readNumber(eventId);
+
+    // the event must exist and belong to this organizer's society
+    int eventIndex = findEventById(eventId);
+    if (eventIndex == -1 || events[eventIndex].society != organizers[organizerIndex].society) {
+        cout << "You can only view registrations of your own society's events.\n";
+        return;
+    }
+
+    cout << "\nRegistrations for \"" << events[eventIndex].title << "\":\n";
+    int registeredFound = 0;
+    for (int i = 0; i < registrationCount; i++) {
+        if (registrations[i].eventId == eventId) {
+            registeredFound++;
+            cout << registeredFound << ". " << registrations[i].registrationNumber << "\n";
+        }
+    }
+    if (registeredFound == 0)
+        cout << "No one has registered yet.\n";
+    else
+        cout << "Total registered: " << registeredFound << "\n";
 }
 
 // The menu shown after an organizer logs in.
@@ -504,12 +545,13 @@ void organizerMenu(int organizerIndex) {
     int organizerChoice;
     do {
         cout << "\n--- " << organizers[organizerIndex].society << " ---\n";
-        cout << "1. Add event\n2. Remove event\n3. Logout\n";
+        cout << "1. Add event\n2. Remove event\n3. View registrations\n4. Logout\n";
         cout << "Choice: ";
         readNumber(organizerChoice);
 
         if (organizerChoice == ADD_EVENT) addEvent(organizerIndex);
         else if (organizerChoice == REMOVE_EVENT) removeEvent(organizerIndex);
+        else if (organizerChoice == VIEW_REGISTRATIONS) showEventRegistrations(organizerIndex);
     } while (organizerChoice != LOGOUT);
 }
 
