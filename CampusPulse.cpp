@@ -423,6 +423,20 @@ int organizerLogin() {
     return -1;
 }
 
+// Returns true if the date is written as YYYY-MM-DD with a real month and day number.
+bool isValidDate(string date) {
+    if (date.length() != 10) return false;
+    for (int i = 0; i < 10; i++) {
+        if (i == 4 || i == 7) {
+            if (date[i] != '-') return false;
+        }
+        else if (!isdigit(date[i])) return false;
+    }
+    string month = date.substr(5, 2);
+    string day = date.substr(8, 2);
+    return month >= "01" && month <= "12" && day >= "01" && day <= "31";
+}
+
 // Asks for the details of a new event and keeps asking until each one is valid.
 // "newEvent" is passed by reference, so the typed values go into the real event.
 void readEventDetails(Event &newEvent, string societyName) {
@@ -437,8 +451,7 @@ void readEventDetails(Event &newEvent, string societyName) {
     do {
         cout << "Date (YYYY-MM-DD): ";
         getline(cin, newEvent.date);
-    } while (newEvent.date.length() != 10 || newEvent.date[4] != '-' || newEvent.date[7] != '-'
-             || newEvent.date < todayDate);
+    } while (!isValidDate(newEvent.date) || newEvent.date < todayDate);
 
     // the venue cannot be empty
     do {
