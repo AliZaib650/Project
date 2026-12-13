@@ -1,17 +1,17 @@
-/*   ============================================================
-     CampusPulse - Campus Event Management System
-     CS-110 Fundamentals of Computer Programming (console version)
-     ============================================================
-
-     Students can view, search, save and register for campus events.
-     Society organizers can log in to add or remove their own events.
-     The admin can log in to add or delete organizer accounts.
-
-     Data is kept in three text files in the same folder as the program:
-     events.txt      - the list of events
-     saved.txt       - which student saved which event
-     registrations.txt - which student registered for which event
-     organizers.txt  - society names and organizer passwords*/
+// ============================================================
+//  CampusPulse - Campus Event Management System
+//  CS-110 Fundamentals of Computer Programming (console version)
+// ============================================================
+//
+//  Students can view, search, save and register for campus events.
+//  Society organizers can log in to add or remove their own events.
+//  The admin can log in to add or delete organizer accounts.
+//
+//  Data is kept in three text files in the same folder as the program:
+//     events.txt      - the list of events
+//     saved.txt       - which student saved which event
+//     registrations.txt - which student registered for which event
+//     organizers.txt  - society names and organizer passwords
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -28,6 +28,7 @@ struct Event {
     string society;      // the society that organizes the event
     string date;         // written like 2026-12-10
     string venue;
+    int timeSlot;        // 1 to 4, see slotName()
 };
 
 // One "student saved this event" record
@@ -36,8 +37,8 @@ struct SavedEvent {
     int eventId;                 // the id of the saved event
 };
 
-/* One "student registered for this event" record
-(saving is just a bookmark, registering means the student will attend)*/
+// One "student registered for this event" record
+// (saving is just a bookmark, registering means the student will attend)
 struct Registration {
     string registrationNumber;   // the student who registered
     int eventId;                 // the id of the event they registered for
@@ -88,6 +89,8 @@ string toLowerCase(string text);
 void loadFromFiles();
 void saveToFiles();
 void swapEvents(Event &first, Event &second);
+string slotName(int slot);
+bool slotIsTaken(string date, int slot);
 void sortEventsByDate();
 int findEventById(int eventId);
 void showEvents(string searchText);
@@ -108,13 +111,13 @@ void addOrganizer();
 void deleteOrganizer();
 void adminMenu();
 
-/* ============================================================
-   Helper functions
-   ============================================================
+// ============================================================
+//  Helper functions
+// ============================================================
 
-  Reads a whole number from the user.
-  If the user types letters, it asks again until a number is typed.
-  "number" is passed by reference, so the typed value goes into the caller's variable.*/
+// Reads a whole number from the user.
+// If the user types letters, it asks again until a number is typed.
+// "number" is passed by reference, so the typed value goes into the caller's variable.
 void readNumber(int &number) {
     cin >> number;
     while (cin.fail()) {
@@ -126,8 +129,8 @@ void readNumber(int &number) {
     cin.ignore(1000, '\n');             // remove the Enter key left in the input
 }
 
-/* Returns the text with all letters changed to small letters,
-   so that capital letters are ignored when comparing text.*/
+// Returns the text with all letters changed to small letters,
+// so that capital letters are ignored when comparing text.
 string toLowerCase(string text) {
     for (int i = 0; i < text.length(); i++)
         text[i] = tolower(text[i]);
@@ -141,7 +144,7 @@ string toLowerCase(string text) {
 // Reads events, saved events, registrations and organizers from their files into the arrays.
 // If a file does not exist yet, that list simply stays empty.
 void loadFromFiles() {
-    // events.txt has 5 lines per event: id, title, society, date, venue
+    // events.txt has 6 lines per event: id, title, society, date, venue, time slot
     ifstream eventsFile("events.txt");
     while (eventCount < MAX_EVENTS && eventsFile >> events[eventCount].id) {
         eventsFile.ignore(1000, '\n');              // skip the end of the id line
@@ -149,6 +152,8 @@ void loadFromFiles() {
         getline(eventsFile, events[eventCount].society);
         getline(eventsFile, events[eventCount].date);
         getline(eventsFile, events[eventCount].venue);
+        eventsFile >> events[eventCount].timeSlot;
+        eventsFile.ignore(1000, '\n');
 
         // make sure new events never reuse an old id
         if (events[eventCount].id >= nextEventId)
@@ -190,7 +195,7 @@ void saveToFiles() {
     ofstream eventsFile("events.txt");
     for (int i = 0; i < eventCount; i++)
         eventsFile << events[i].id << endl << events[i].title << endl << events[i].society << endl
-                   << events[i].date << endl << events[i].venue << endl;
+                   << events[i].date << endl << events[i].venue << endl << events[i].timeSlot << endl;
     eventsFile.close();
 
     ofstream savedFile("saved.txt");
@@ -220,12 +225,28 @@ void swapEvents(Event &first, Event &second) {
     second = temporary;
 }
 
+// Returns the written time of a time slot (1 to 4).
+string slotName(int slot) {
+    string names[4] = {"09:00-11:00", "11:00-13:00", "14:00-16:00", "16:00-18:00"};
+    return names[slot - 1];
+}
+
+// Returns true if an event already exists on this date in this time slot.
+bool slotIsTaken(string date, int slot) {
+    for (int i = 0; i < eventCount; i++) {
+        if (events[i].date == date && events[i].timeSlot == slot)
+            return true;
+    }
+    return false;
+}
+
 // Sorts the events by date (earliest first) using bubble sort.
 void sortEventsByDate() {
     for (int i = 0; i < eventCount - 1; i++) {
         for (int j = 0; j < eventCount - 1 - i; j++) {
             // dates look like 2026-12-10, so comparing them as text works
-            if (events[j].date > events[j + 1].date) {
+            if (events[j].date > events[j + 1].date
+                || (events[j].date == events[j + 1].date && events[j].timeSlot > events[j + 1].timeSlot)) {
                 swapEvents(events[j], events[j + 1]);
             }
         }
@@ -255,7 +276,7 @@ void showEvents(string searchText) {
             continue;
 
         cout << events[i].id << ". " << events[i].title << " (" << events[i].society << ")\n";
-        cout << "   Date: " << events[i].date << "   Venue: " << events[i].venue << "\n";
+        cout << "   Date: " << events[i].date << "   Time: " << slotName(events[i].timeSlot) << "   Venue: " << events[i].venue << "\n";
         eventsFound++;
     }
     if (eventsFound == 0)
@@ -318,7 +339,7 @@ void showMySavedEvents() {
         int eventIndex = findEventById(savedEvents[i].eventId);
         if (savedEvents[i].registrationNumber == registrationNumber && eventIndex != -1) {
             cout << "- " << events[eventIndex].title << "\n";
-            cout << "  Date: " << events[eventIndex].date << "   Venue: " << events[eventIndex].venue << "\n";
+            cout << "  Date: " << events[eventIndex].date << "   Time: " << slotName(events[eventIndex].timeSlot) << "   Venue: " << events[eventIndex].venue << "\n";
             savedFound++;
         }
     }
@@ -379,7 +400,7 @@ void showMyRegistrations() {
         int eventIndex = findEventById(registrations[i].eventId);
         if (registrations[i].registrationNumber == registrationNumber && eventIndex != -1) {
             cout << "- " << events[eventIndex].title << " (" << events[eventIndex].society << ")\n";
-            cout << "  Date: " << events[eventIndex].date << "   Venue: " << events[eventIndex].venue << "\n";
+            cout << "  Date: " << events[eventIndex].date << "   Time: " << slotName(events[eventIndex].timeSlot) << "   Venue: " << events[eventIndex].venue << "\n";
             registeredFound++;
         }
     }
@@ -449,10 +470,26 @@ void readEventDetails(Event &newEvent, string societyName) {
     newEvent.society = societyName;
 
     // the date must look like YYYY-MM-DD and cannot be before today
+    // the time slot must be 1 to 4, and no other event can use the same date and slot
+    bool clash;
     do {
-        cout << "Date (YYYY-MM-DD): ";
-        getline(cin, newEvent.date);
-    } while (!isValidDate(newEvent.date) || newEvent.date < todayDate);
+        do {
+            cout << "Date (YYYY-MM-DD): ";
+            getline(cin, newEvent.date);
+        } while (!isValidDate(newEvent.date) || newEvent.date < todayDate);
+
+        cout << "Time slots:\n";
+        for (int slot = 1; slot <= 4; slot++)
+            cout << "  " << slot << ". " << slotName(slot) << "\n";
+        do {
+            cout << "Choose a time slot (1-4): ";
+            readNumber(newEvent.timeSlot);
+        } while (newEvent.timeSlot < 1 || newEvent.timeSlot > 4);
+
+        clash = slotIsTaken(newEvent.date, newEvent.timeSlot);
+        if (clash)
+            cout << "Another event already uses that date and time. Please choose again.\n";
+    } while (clash);
 
     // the venue cannot be empty
     do {
