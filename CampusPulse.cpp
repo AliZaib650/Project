@@ -500,6 +500,27 @@ void readEventDetails(Event &newEvent, string societyName) {
     } while (newEvent.venue == "");
 }
 
+// Removes the event at this position, along with its saved and registration records.
+void removeEventAt(int eventIndex) {
+    int eventId = events[eventIndex].id;    // remember the id before shifting
+
+    for (int i = eventIndex; i < eventCount - 1; i++)
+        events[i] = events[i + 1];
+    eventCount--;
+
+    int keepCount = 0;
+    for (int i = 0; i < savedCount; i++)
+        if (savedEvents[i].eventId != eventId)
+            savedEvents[keepCount++] = savedEvents[i];
+    savedCount = keepCount;
+
+    int keepRegistrations = 0;
+    for (int i = 0; i < registrationCount; i++)
+        if (registrations[i].eventId != eventId)
+            registrations[keepRegistrations++] = registrations[i];
+    registrationCount = keepRegistrations;
+}// Deletes every event whose date is before today.
+
 // Adds a new event for the logged-in organizer's society.
 void addEvent(int organizerIndex) {
     if (eventCount == MAX_EVENTS) {
@@ -534,30 +555,7 @@ void removeEvent(int organizerIndex) {
         return;
     }
 
-    // move every event after it one place to the left
-    for (int i = eventIndex; i < eventCount - 1; i++)
-        events[i] = events[i + 1];
-    eventCount--;
-
-    // keep only the saved records of other events
-    int keepCount = 0;
-    for (int i = 0; i < savedCount; i++) {
-        if (savedEvents[i].eventId != eventId) {
-            savedEvents[keepCount] = savedEvents[i];
-            keepCount++;
-        }
-    }
-    savedCount = keepCount;
-
-    // do the same for registrations, so no one stays registered for a deleted event
-    int keepRegistrations = 0;
-    for (int i = 0; i < registrationCount; i++) {
-        if (registrations[i].eventId != eventId) {
-            registrations[keepRegistrations] = registrations[i];
-            keepRegistrations++;
-        }
-    }
-    registrationCount = keepRegistrations;
+    removeEventAt(eventIndex);
 
     saveToFiles();
     cout << "Event removed.\n";
@@ -741,6 +739,7 @@ strftime(date, sizeof(date), "%Y-%m-%d", ltm);
 todayDate = date;
 
     loadFromFiles();    // load the saved data from the text files before the menu starts
+    removeExpiredEvents();  
 
     int menuChoice;
     string searchText;
