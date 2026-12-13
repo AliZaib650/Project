@@ -77,7 +77,7 @@ int registrationCount = 0;                       // how many registrations are s
 Organizer organizers[MAX_ORGANIZERS];   // all organizer accounts
 int organizerCount = 0;                 // how many organizers are stored
 
-string todayDate;                       // typed by the user when the program starts
+string todayDate;                       // automatically fetched when the program starts
 
 // admin login details
 const string ADMIN_USERNAME = "admin";
