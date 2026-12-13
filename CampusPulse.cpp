@@ -88,6 +88,8 @@ void readNumber(int &number);
 string toLowerCase(string text);
 void loadFromFiles();
 void saveToFiles();
+void removeEventAt(int eventIndex);
+void removeExpiredEvents();
 void swapEvents(Event &first, Event &second);
 string slotName(int slot);
 bool slotIsTaken(string date, int slot);
