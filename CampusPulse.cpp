@@ -519,7 +519,22 @@ void removeEventAt(int eventIndex) {
         if (registrations[i].eventId != eventId)
             registrations[keepRegistrations++] = registrations[i];
     registrationCount = keepRegistrations;
-}// Deletes every event whose date is before today.
+}
+// Deletes every event whose date is before today.
+void removeExpiredEvents() {
+    bool removedAny = false;
+    int i = 0;
+    while (i < eventCount) {
+        if (events[i].date < todayDate) {
+            removeEventAt(i);       // the next event moves into position i
+            removedAny = true;
+        }
+        else
+            i++;
+    }
+    if (removedAny)
+        saveToFiles();
+}
 
 // Adds a new event for the logged-in organizer's society.
 void addEvent(int organizerIndex) {
