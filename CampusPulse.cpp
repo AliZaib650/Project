@@ -102,6 +102,7 @@ void registerForEvent();
 void showMyRegistrations();
 void showOrganizerList();
 int organizerLogin();
+bool isValidDate(string date);
 void readEventDetails(Event &newEvent, string societyName);
 void addEvent(int organizerIndex);
 void removeEvent(int organizerIndex);
