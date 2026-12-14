@@ -579,7 +579,7 @@ void removeEvent(int organizerIndex) {
     // the event must exist and belong to this organizer's society
     int eventIndex = findEventById(eventId);
     if (eventIndex == -1 || events[eventIndex].society != organizers[organizerIndex].society) {
-        cout << "You can only remove your own society's events.\n";
+        cout << "Cant Remove Event. Retry using Valid ID.\n";
         return;
     }
 
