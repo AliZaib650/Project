@@ -7,7 +7,7 @@
 //  Society organizers can log in to add or remove their own events.
 //  The admin can log in to add or delete organizer accounts.
 //
-//  Data is kept in three text files in the same folder as the program:
+//  Data is kept in four text files in the same folder as the program:
 //     events.txt      - the list of events
 //     saved.txt       - which student saved which event
 //     registrations.txt - which student registered for which event
