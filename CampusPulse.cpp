@@ -777,7 +777,7 @@ todayDate = date;
 
     // show the main menu again and again until the user chooses Exit
     do {
-        cout << "=========Campus Pulse=========\n";
+        cout << "\n=========Campus Pulse=========\n";
         cout <<"1. View events\n2. Search events\n3. Save an event\n";
         cout << "4. My saved events\n5. Register for an event\n6. My registrations\n";
         cout <<"Organizers Use only\n"<< "7. Organizer login\n" <<"Admin Use only\n"
