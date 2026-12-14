@@ -278,7 +278,7 @@ void showEvents(string searchText) {
                              && toLowerCase(events[i].society) != toLowerCase(searchText))
             continue;
 
-        cout << events[i].id << ". " << events[i].title << " (" << events[i].society << ")\n";
+        cout << events[i].id << " " << events[i].title << " (" << events[i].society << ")\n";
         cout << "   Date: " << events[i].date << "   Time: " << slotName(events[i].timeSlot) << "   Venue: " << events[i].venue << "\n";
         eventsFound++;
     }
