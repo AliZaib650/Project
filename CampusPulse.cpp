@@ -375,6 +375,12 @@ void registerForEvent() {
     int eventIndex = findEventById(eventId);
     if (eventIndex == -1 || events[eventIndex].date < todayDate || registrationCount == MAX_REGISTRATIONS) {
         cout << "Cannot register for that event.\n";
+        if(eventIndex==-1)
+        cout << "NO EVENT FOUND WITH THIS ID.";
+        else if(events[eventIndex].date < todayDate)
+        cout << "EVENT HAS PASSED.";
+        else if( registrationCount == MAX_REGISTRATIONS)
+        cout << "LIMIT REACHED. You cant register for more events";
         return;
     }
 
