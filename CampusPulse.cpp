@@ -440,7 +440,7 @@ int organizerLogin() {
     string enteredPassword;
 
     if (organizerCount == 0) {
-        cout << "There are no organizers yet. Ask the admin to add one.\n";
+        cout << "There are no organizers/Societies yet. Ask the admin to add one.\n";
         return -1;
     }
 
