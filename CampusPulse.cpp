@@ -640,6 +640,7 @@ void changePassword(int organizerIndex) {
 void organizerMenu(int organizerIndex) {
     int organizerChoice;
     do {
+        cout << "=========Campus Pulse=========\n";
         cout << "\n--- " << organizers[organizerIndex].society << " ---\n";
         cout << "1. Add event\n2. Remove event\n3. View registrations\n4. Change password\n5. Logout\n";
         cout << "Choice: ";
@@ -739,6 +740,7 @@ void deleteOrganizer() {
 void adminMenu() {
     int adminChoice;
     do {
+        cout << "=========Campus Pulse=========\n";
         cout << "\n--- ADMIN ---\n";
         cout << "1. Add organizer\n2. Delete organizer\n3. View organizers\n4. Logout\n";
         cout << "Choice: ";
@@ -775,7 +777,7 @@ todayDate = date;
 
     // show the main menu again and again until the user chooses Exit
     do {
-        cout << "\n=== CampusPulse ===\n";
+        cout << "=========Campus Pulse=========\n";
         cout << "1. View events\n2. Search events\n3. Save an event\n";
         cout << "4. My saved events\n5. Register for an event\n6. My registrations\n";
         cout << "7. Organizer login\n8. Admin login\n9. Exit\n";
