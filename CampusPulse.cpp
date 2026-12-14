@@ -518,13 +518,13 @@ void removeEventAt(int eventIndex) {
     int eventId = events[eventIndex].id;    // remember the id before shifting
 
     for (int i = eventIndex; i < eventCount - 1; i++)
-        events[i] = events[i + 1];
+     {   events[i] = events[i + 1];}
     eventCount--;
 
     int keepCount = 0;
     for (int i = 0; i < savedCount; i++)
-        if (savedEvents[i].eventId != eventId)
-            savedEvents[keepCount++] = savedEvents[i];
+     {  if (savedEvents[i].eventId != eventId)
+            savedEvents[keepCount++] = savedEvents[i];}
     savedCount = keepCount;
 
     int keepRegistrations = 0;
