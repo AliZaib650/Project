@@ -347,8 +347,9 @@ void showMySavedEvents() {
     for (int i = 0; i < savedCount; i++) {
         int eventIndex = findEventById(savedEvents[i].eventId);
         if (savedEvents[i].registrationNumber == registrationNumber && eventIndex != -1) {
-            cout << "- " << events[eventIndex].title << "\n";
-            cout << "  Date: " << events[eventIndex].date << "   Time: " << slotName(events[eventIndex].timeSlot) << "   Venue: " << events[eventIndex].venue << "\n";
+            cout << "- "  << events[eventIndex].id << " " << events[eventIndex].title << "\n";
+            cout << "  Date: " << events[eventIndex].date << "   Time: " << slotName(events[eventIndex].timeSlot)
+             << "   Venue: " << events[eventIndex].venue << "\n";
             savedFound++;
         }
     }
