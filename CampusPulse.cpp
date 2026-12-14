@@ -524,7 +524,8 @@ void removeEventAt(int eventIndex) {
     int keepCount = 0;
     for (int i = 0; i < savedCount; i++)
      {  if (savedEvents[i].eventId != eventId)
-            savedEvents[keepCount++] = savedEvents[i];}
+            {savedEvents[keepCount] = savedEvents[i];
+            keepCount++;}}
     savedCount = keepCount;
 
     int keepRegistrations = 0;
