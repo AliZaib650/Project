@@ -308,6 +308,12 @@ void saveEvent() {
     int eventIndex = findEventById(eventId);
     if (eventIndex == -1 || events[eventIndex].date < todayDate || savedCount == MAX_SAVES) {
         cout << "Cannot save that event.\n";
+        if(eventIndex==-1)
+        cout << "NO EVENT FOUND WITH THIS ID.";
+        else if(events[eventIndex].date < todayDate)
+        cout << "EVENT HAS PASSED.";
+        else if(savedCount == MAX_SAVES)
+        cout << "LIMIT REACHED. You cant save more than 100 events";
         return;
     }
 
