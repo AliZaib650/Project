@@ -603,7 +603,7 @@ void showEventRegistrations(int organizerIndex) {
     // the event must exist and belong to this organizer's society
     int eventIndex = findEventById(eventId);
     if (eventIndex == -1 || events[eventIndex].society != organizers[organizerIndex].society) {
-        cout << "You can only view registrations of your own society's events.\n";
+        cout << "You can only view registrations of your own society's events.\nTry Again with valid ID of your own Society.\n";
         return;
     }
 
