@@ -456,7 +456,7 @@ int organizerLogin() {
         getline(cin, enteredPassword);
         if (enteredPassword == organizers[organizerNumber - 1].password)
             return organizerNumber - 1;
-        cout << "Wrong password.\n";
+        cout << "Wrong password. Attempts left: " << 3-attempt <<endl;
     }
     return -1;
 }
