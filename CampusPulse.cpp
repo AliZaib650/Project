@@ -670,7 +670,7 @@ bool adminLogin() {
         getline(cin, enteredPassword);
         if (enteredUsername == ADMIN_USERNAME && enteredPassword == ADMIN_PASSWORD)
             return true;
-        cout << "Wrong username or password.\n";
+        cout << "Wrong username or password. Attempts left: " <<3-attempt <<"\n";
     }
     return false;
 }
