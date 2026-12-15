@@ -22,6 +22,12 @@ Debating Society
 2026-12-20
 NBS Auditorium
 2
+10
+Qawali Night-NLF
+Qawali Society
+2026-12-20
+Convocation Ground
+3
 5
 48-Hour Game Jam Kickoff
 Game Development Club
@@ -52,3 +58,9 @@ Qawali Society
 2026-12-28
 Concordia 1 Ground
 4
+11
+Qawali(Javeid Bashir)
+Qawali Society
+2026-12-31
+Convocation Ground
+1
