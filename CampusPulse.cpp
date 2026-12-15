@@ -532,7 +532,8 @@ void removeEventAt(int eventIndex) {
     int keepRegistrations = 0;
     for (int i = 0; i < registrationCount; i++)
         if (registrations[i].eventId != eventId)
-            registrations[keepRegistrations++] = registrations[i];
+            {registrations[keepRegistrations] = registrations[i];
+            keepRegistrations++;}
     registrationCount = keepRegistrations;
 }
 // Deletes every event whose date is before today.
